@@ -3,10 +3,10 @@
 
 作成するアプリは、現在サーバに接続されている相手の一覧から、チャットしたい相手を選んで1対1のビデオチャット、またはテキストチャットを行います。
 
-![概要](https://github.com/nttcom-webcore/webrtc-handson/wiki/img/hands-on-summary.png)
+![概要](https://github.com/tsu-takahashi/webrtc-handson/wiki/img/hands-on-summary.png)
 
-![ビデオチャット](https://github.com/nttcom-webcore/webrtc-handson/wiki/img/video-chat.png)
-![テキストチャット](https://github.com/nttcom-webcore/webrtc-handson/wiki/img/text-chat.png)
+![ビデオチャット](https://github.com/tsu-takahashi/webrtc-handson/wiki/img/video-chat.png)
+![テキストチャット](https://github.com/tsu-takahashi/webrtc-handson/wiki/img/text-chat.png)
 
 ### SkyWay開発ドキュメント（参考）
 http://nttcom.github.io/skyway/docs/
