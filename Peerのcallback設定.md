@@ -1,4 +1,3 @@
-## Peerのcallback設定
 * コールバック処理を、OnCallback()に記述する
 * Peer.on()で上記のコールバックを登録する
   - 第一引数にイベント種別を登録（ERROR,OPENなど）
