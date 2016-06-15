@@ -3,7 +3,6 @@
 
 作成するアプリは、現在サーバに接続されている相手の一覧から、チャットしたい相手を選んで1対1のビデオチャット、またはテキストチャットを行います。
 
-![概要](https://github.com/tsu-takahashi/webrtc-handson/wiki/img/hands-on-summary.png)
 
 ![ビデオチャット](https://github.com/tsu-takahashi/webrtc-handson/wiki/img/video-chat.png)
 
