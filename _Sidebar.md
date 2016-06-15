@@ -5,7 +5,7 @@
   2. [[Peerのcallback設定]]
   3. [[ローカルメディアの取得]]
   4. [[Media接続のcallback設定]]
-  5. [[listAllPeers]]
+  5. [[ピア一覧の取得 listAllPeers]]
   6. [[（参考）UIの設定]]
 
 [[参考リンク]]
