@@ -25,10 +25,24 @@ $ cd training/
 $ ls
 android   ios_objc  ios_swift
 ```
-３つの中から利用する言語、OSを選択して開いてください
-android:Android Studio
-iOS:Xcode 
+３つの中から利用する言語、OSを選択して開いてください<br>
 
-##作成アプリ概要
-![ビデオチャット](https://github.com/tsu-takahashi/webrtc-handson/wiki/img/step2.png)
-![ビデオチャット](https://github.com/tsu-takahashi/webrtc-handson/wiki/img/step3.png)
+* android:Android Studio
+* iOS:Xcode 
+
+##作成するアプリ概要
+1. (起動画面）MediaConnectionかData Connectionを選択。時間の関係でMediaだけ。
+
+<img src="https://github.com/rokihiro/webrtc-handson/wiki/img/step1.png" width="300px">
+
+2. Viewを開くと同時にPeerIDの取得、getUserMedia。右上のボタンを押したらlistAllPeersをしてリスト表示するView（実装済み）にPeerListのデータを渡す
+
+<img src="https://github.com/rokihiro/webrtc-handson/wiki/img/step2.png" width="300px">
+
+3. Peerリストから相手を選択するとビデオ通話が始まる
+
+<img src="https://github.com/rokihiro/webrtc-handson/wiki/img/step3.png" width="300px">
+
+4. 通話開始
+
+![ビデオチャット](https://github.com/tsu-takahashi/webrtc-handson/wiki/img/video-chat.png)
