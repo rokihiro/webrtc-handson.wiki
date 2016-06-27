@@ -20,6 +20,7 @@ Swift
 _peer?.on(SKWPeerEventEnum.PEER_EVENT_CALL, callback: { (obj:NSObject!) -> Void in
     self._mediaConnection = obj as? SKWMediaConnection
     self._mediaConnection?.answer(self._msLocal);
+    self.setMediaCallbacks(self._mediaConnection!)
     self._bEstablished = true
     self.updateUI()//（実装済み）ボタン・textViewの表記の変更
 })
