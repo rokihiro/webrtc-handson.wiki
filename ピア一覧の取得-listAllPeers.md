@@ -5,15 +5,10 @@ Java
 ```java
 // 接続相手を選択する
 private void getPeerList(){
-  if ((null == _peer) || (null == _id) || (0 == _id.length())){
-    return;
-  }
-
-  _listPeerIds.clear();
-
   _peer.listAllPeers(new OnCallback() {
     @Override
     public void onCallback(Object object) {
+      _listPeerIds.clear();
       JSONArray peers = (JSONArray) object;
       for (int i = 0; peers.length() > i; i++) {
         String strValue = "";
@@ -41,10 +36,6 @@ Objective-C
 //接続相手を選択する
 - (void)getPeerList
 {
-    if ((nil == _peer) || (nil == _id) || (0 == _id.length)){
-        return;
-    }
-    
     [_peer listAllPeers:^(NSArray* peers)
      {
          _listPeerIds = [[NSMutableArray alloc] init];
@@ -70,9 +61,6 @@ Objective-C
 Swift
 ```swift
 func getPeerList(){
-        if (_peer == nil) || (_id == nil) || (_id?.characters.count == 0) {
-            return
-        }
         _peer?.listAllPeers({ (peers:[AnyObject]!) -> Void in
             self._listPeerIds = []
             let peersArray:[String] = peers as! [String]
