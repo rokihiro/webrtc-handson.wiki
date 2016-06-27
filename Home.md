@@ -8,3 +8,23 @@
 
 ### SkyWay開発ドキュメント（参考）
 http://nttcom.github.io/skyway/docs/
+
+
+##事前準備
+```
+$ git clone https://github.com/rokihiro/webrtc-handson.git
+Cloning into 'webrtc-handson'...
+remote: Counting objects: 369, done.
+remote: Total 369 (delta 0), reused 0 (delta 0), pack-reused 369
+Receiving objects: 100% (369/369), 35.93 MiB | 1.95 MiB/s, done.
+Resolving deltas: 100% (140/140), done.
+Checking connectivity... done.
+
+$ cd webrtc-handson/
+$ cd training/
+$ ls
+android   ios_objc  ios_swift
+```
+３つの中から利用する言語、OSを選択して開いてください
+android:Android Studio
+iOS:Xcode 
