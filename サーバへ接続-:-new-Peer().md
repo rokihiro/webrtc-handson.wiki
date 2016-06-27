@@ -8,6 +8,14 @@
 * APIキー： 5bea388b-3f95-4e1e-acb5-a34efdd0c480
 * ドメイン： skyway.io
 
+Swift
+```swift
+//APIキー、ドメインを設定
+let option: SKWPeerOption = SKWPeerOption.init();
+option.key = ""
+option.domain = ""
+```
+
 Android
 ```java
 // APIキー、ドメインを設定
@@ -24,17 +32,15 @@ option.key = @"";
 option.domain = @"";
 ```
 
-Swift
-```swift
-//APIキー、ドメインを設定
-let option: SKWPeerOption = SKWPeerOption.init();
-option.key = ""
-option.domain = ""
-```
-
 ## Peerオブジェクトの生成
 * Peerクラスは、SkyWayが提供するシグナリングのためのクラス
 * Peerオブジェクトを生成し、シグナリングサーバに接続する
+
+Swift
+```
+// Peerオブジェクトのインスタンスを生成
+_peer = SKWPeer.init(options: option);
+```
 
 java
 ```java
@@ -48,11 +54,6 @@ Objective-C
 _peer = [[SKWPeer alloc] initWithOptions:option];
 ```
 
-Swift
-```
-// Peerオブジェクトのインスタンスを生成
-_peer = SKWPeer.init(options: option);
-```
 
 PeerOption/SKWPeerOptionはjsでのnew Peer時のoptionに対応
 
