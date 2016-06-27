@@ -5,6 +5,32 @@
 * ERROR: エラーメッセージをログに出力
 * CALL: answerを返して、MediaConnectionのオブジェクトにcallbackを設定（中身は次項）
 
+Swift
+```swift
+
+// コールバックを登録(OPEN)
+    _peer?.on(SKWPeerEventEnum.PEER_EVENT_OPEN,callback:{ (obj: NSObject!) -> Void in
+        self._id = obj as? String
+        dispatch_async(dispatch_get_main_queue(), { //UI変更のため、mainthreadで実行
+            self.idLabel.text = "your ID: \n\(self._id!)"
+        })
+    })
+
+//コールバックを登録（CALL)
+_peer?.on(SKWPeerEventEnum.PEER_EVENT_CALL, callback: { (obj:NSObject!) -> Void in
+    self._mediaConnection = obj as? SKWMediaConnection
+    self._mediaConnection?.answer(self._msLocal);
+    self._bEstablished = true
+    self.updateUI()//（実装済み）ボタン・textViewの表記の変更
+})
+
+//コールバックを登録（ERROR)
+    _peer?.on(SKWPeerEventEnum.PEER_EVENT_ERROR,callback:{ (obj: NSObject!) -> Void in
+        let error:SKWPeerError = obj as! SKWPeerError
+        print("\(error)")
+    })
+
+```
 
 java
 ```java
@@ -77,32 +103,5 @@ Objective-C
          NSLog(@"%@",error);
      }];
 
-
-```
-
-Swift
-```swift
-
-// コールバックを登録(OPEN)
-    _peer?.on(SKWPeerEventEnum.PEER_EVENT_OPEN,callback:{ (obj: NSObject!) -> Void in
-        self._id = obj as? String
-        dispatch_async(dispatch_get_main_queue(), { //UI変更のため、mainthreadで実行
-            self.idLabel.text = "your ID: \n\(self._id!)"
-        })
-    })
-
-//コールバックを登録（CALL)
-_peer?.on(SKWPeerEventEnum.PEER_EVENT_CALL, callback: { (obj:NSObject!) -> Void in
-    self._mediaConnection = obj as? SKWMediaConnection
-    self._mediaConnection?.answer(self._msLocal);
-    self._bEstablished = true
-    self.updateUI()//（実装済み）ボタン・textViewの表記の変更
-})
-
-//コールバックを登録（ERROR)
-    _peer?.on(SKWPeerEventEnum.PEER_EVENT_ERROR,callback:{ (obj: NSObject!) -> Void in
-        let error:SKWPeerError = obj as! SKWPeerError
-        print("\(error)")
-    })
 
 ```
