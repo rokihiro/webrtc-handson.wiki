@@ -18,7 +18,7 @@ _peer.on(Peer.PeerEventEnum.OPEN, new OnCallback() {
       public void run() {
         // 自分のIDを表示
         TextView tv = (TextView) findViewById(R.id.tvOwnId);
-        tv.setText("ID【" + _id + "】");
+        tv.setText(_id);
         tv.invalidate();//viewの再描写
       }
     });
