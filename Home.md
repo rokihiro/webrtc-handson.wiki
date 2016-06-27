@@ -28,3 +28,7 @@ android   ios_objc  ios_swift
 ３つの中から利用する言語、OSを選択して開いてください
 android:Android Studio
 iOS:Xcode 
+
+##作成アプリ概要
+![ビデオチャット](https://github.com/tsu-takahashi/webrtc-handson/wiki/img/step2.png)
+![ビデオチャット](https://github.com/tsu-takahashi/webrtc-handson/wiki/img/step3.png)
