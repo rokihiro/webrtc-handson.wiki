@@ -1,6 +1,28 @@
 ## 相手へビデオ通話をかける
 ### サーバに接続しているピアの一覧を取得する
 
+Swift
+```swift
+func getPeerList(){
+        _peer?.listAllPeers({ (peers:[AnyObject]!) -> Void in
+            self._listPeerIds = []
+            let peersArray:[String] = peers as! [String]
+            for strValue:String in peersArray{
+                
+                if strValue == self._id{
+                    continue
+                }   
+                self._listPeerIds.append(strValue)
+            }
+            if self._listPeerIds.count > 0{
+                self.showPeerDialog()
+            }
+
+        })
+    }
+```
+
+
 Java
 ```java
 // 接続相手を選択する
@@ -56,25 +78,4 @@ Objective-C
          
      }];
 }
-```
-
-Swift
-```swift
-func getPeerList(){
-        _peer?.listAllPeers({ (peers:[AnyObject]!) -> Void in
-            self._listPeerIds = []
-            let peersArray:[String] = peers as! [String]
-            for strValue:String in peersArray{
-                
-                if strValue == self._id{
-                    continue
-                }   
-                self._listPeerIds.append(strValue)
-            }
-            if self._listPeerIds.count > 0{
-                self.showPeerDialog()
-            }
-
-        })
-    }
 ```
