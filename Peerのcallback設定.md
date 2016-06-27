@@ -25,15 +25,6 @@ _peer.on(Peer.PeerEventEnum.OPEN, new OnCallback() {
   }
 });
 
-// コールバックを登録(ERROR)
-_peer.on(Peer.PeerEventEnum.ERROR, new OnCallback() {
-  @Override
-  public void onCallback(Object object) {
-    PeerError error = (PeerError) object;
-    Log.d(TAG, "[On/Error]" + error);
-  }
-});
-
 _peer.on(Peer.PeerEventEnum.CALL, new OnCallback(){
   @Override
   public void onCallback(Object object){
@@ -44,6 +35,16 @@ _peer.on(Peer.PeerEventEnum.CALL, new OnCallback(){
     updateUI(); //（実装済み）ボタン・textViewの表記の変更
   }
 });
+
+// コールバックを登録(ERROR)
+_peer.on(Peer.PeerEventEnum.ERROR, new OnCallback() {
+  @Override
+  public void onCallback(Object object) {
+    PeerError error = (PeerError) object;
+    Log.d(TAG, "[On/Error]" + error);
+  }
+});
+
 
 ```
 
@@ -59,13 +60,6 @@ Objective-C
       });
 }];
 
-//コールバックを登録（ERROR)
-    [_peer on:SKW_PEER_EVENT_ERROR callback:^(NSObject* obj)
-     {
-         SKWPeerError* error = (SKWPeerError*)obj;
-         NSLog(@"%@",error);
-     }];
-
 //コールバックを登録（CALL)
 [_peer on:SKW_PEER_EVENT_CALL callback:^(NSObject* obj)
  {
@@ -76,15 +70,18 @@ Objective-C
      [self updateUI];//（実装済み）ボタン・textViewの表記の変更
  }];
 
+//コールバックを登録（ERROR)
+    [_peer on:SKW_PEER_EVENT_ERROR callback:^(NSObject* obj)
+     {
+         SKWPeerError* error = (SKWPeerError*)obj;
+         NSLog(@"%@",error);
+     }];
+
+
 ```
 
 Swift
 ```swift
-//コールバックを登録（ERROR)
-    _peer?.on(SKWPeerEventEnum.PEER_EVENT_ERROR,callback:{ (obj: NSObject!) -> Void in
-        let error:SKWPeerError = obj as! SKWPeerError
-        print("\(error)")
-    })
 
 // コールバックを登録(OPEN)
     _peer?.on(SKWPeerEventEnum.PEER_EVENT_OPEN,callback:{ (obj: NSObject!) -> Void in
@@ -101,5 +98,11 @@ _peer?.on(SKWPeerEventEnum.PEER_EVENT_CALL, callback: { (obj:NSObject!) -> Void 
     self._bEstablished = true
     self.updateUI()//（実装済み）ボタン・textViewの表記の変更
 })
+
+//コールバックを登録（ERROR)
+    _peer?.on(SKWPeerEventEnum.PEER_EVENT_ERROR,callback:{ (obj: NSObject!) -> Void in
+        let error:SKWPeerError = obj as! SKWPeerError
+        print("\(error)")
+    })
 
 ```
